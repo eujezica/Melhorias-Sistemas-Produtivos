@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portal EMS — Especificações de Melhoria</title>
+<style>
+:root {
+  --navy: #0F1B2D;
+  --navy-mid: #1A2E47;
+  --navy-soft: #243D5C;
+  --ice: #E8F1FA;
+  --ice-mid: #C8DDEF;
+  --blue: #2563EB;
+  --blue-light: #3B82F6;
+  --blue-pale: #EFF6FF;
+  --teal: #0D9488;
+  --teal-pale: #F0FDFA;
+  --amber: #D97706;
+  --amber-pale: #FFFBEB;
+  --red: #DC2626;
+  --red-pale: #FEF2F2;
+  --green: #16A34A;
+  --green-pale: #F0FDF4;
+  --text: #0F1B2D;
+  --text-mid: #374151;
+  --text-soft: #6B7280;
+  --text-muted: #9CA3AF;
+  --border: #E5E7EB;
+  --border-mid: #D1D5DB;
+  --surface: #F9FAFB;
+  --white: #FFFFFF;
+  --radius: 10px;
+  --radius-lg: 16px;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.04);
+  --shadow-lg: 0 12px 32px rgba(0,0,0,0.10), 0 4px 8px rgba(0,0,0,0.05);
+  --font: 'Inter', system-ui, -apple-system, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--font); color: var(--text); background: var(--surface); min-height: 100vh; font-size: 14px; line-height: 1.6; }
+a { color: var(--blue); text-decoration: none; }
+button { font-family: var(--font); cursor: pointer; }
+input, select, textarea { font-family: var(--font); }
+
+/* ── TOPBAR ── */
+.topbar {
+  background: var(--navy);
+  color: white;
+  padding: 0 2rem;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+.topbar-brand { display: flex; align-items: center; gap: 10px; }
+.topbar-logo {
+  width: 32px; height: 32px;
+  background: var(--blue);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; font-weight: 700; color: white;
+  letter-spacing: -1px;
+}
+.topbar-name { font-size: 15px; font-weight: 600; color: white; }
+.topbar-name span { color: var(--ice-mid); font-weight: 400; font-size: 13px; margin-left: 6px; }
+.topbar-nav { display: flex; gap: 4px; }
+.nav-btn {
+  padding: 6px 14px; border-radius: 6px; border: none;
+  background: transparent; color: rgba(255,255,255,0.65);
+  font-size: 13px; font-weight: 500; transition: all .15s;
+}
+.nav-btn:hover, .nav-btn.active { background: rgba(255,255,255,0.12); color: white; }
+.topbar-right { display: flex; align-items: center; gap: 10px; }
+.config-btn {
+  padding: 6px 12px; border-radius: 6px;
+  border: 1px solid rgba(255,255,255,0.2);
+  background: transparent; color: rgba(255,255,255,0.75);
+  font-size: 12px; display: flex; align-items: center; gap: 5px; transition: all .15s;
+}
+.config-btn:hover { background: rgba(255,255,255,0.1); color: white; }
+
+/* ── VIEWS ── */
+.view { display: none; }
+.view.active { display: block; }
+
+/* ── HOME ── */
+.home-hero {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-soft) 100%);
+  padding: 3rem 2rem 2.5rem;
+  color: white;
+}
+.home-hero h1 { font-size: 26px; font-weight: 700; line-height: 1.25; margin-bottom: 8px; }
+.home-hero p { color: var(--ice-mid); font-size: 14px; max-width: 520px; }
+.hero-actions { display: flex; gap: 10px; margin-top: 1.5rem; }
+.btn-primary {
+  padding: 10px 20px; border-radius: var(--radius); border: none;
+  background: var(--blue); color: white; font-size: 14px; font-weight: 600;
+  display: flex; align-items: center; gap: 6px; transition: all .15s;
+}
+.btn-primary:hover { background: var(--blue-light); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(37,99,235,0.4); }
+.btn-secondary {
+  padding: 10px 20px; border-radius: var(--radius);
+  border: 1px solid rgba(255,255,255,0.25); background: transparent;
+  color: white; font-size: 14px; font-weight: 500; transition: all .15s;
+}
+.btn-secondary:hover { background: rgba(255,255,255,0.1); }
+
+.stats-bar {
+  background: var(--white); border-bottom: 1px solid var(--border);
+  padding: 1rem 2rem; display: flex; gap: 2rem;
+}
+.stat { text-align: center; }
+.stat-val { font-size: 22px; font-weight: 700; color: var(--navy); }
+.stat-lbl { font-size: 11px; color: var(--text-soft); text-transform: uppercase; letter-spacing: .05em; }
+
+.content-area { padding: 1.5rem 2rem; max-width: 1100px; margin: 0 auto; }
+.section-hd { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
+.section-hd h2 { font-size: 16px; font-weight: 600; color: var(--text); }
+.filter-row { display: flex; gap: 6px; flex-wrap: wrap; }
+.filter-chip {
+  padding: 5px 12px; border-radius: 20px; border: 1px solid var(--border);
+  background: var(--white); color: var(--text-soft); font-size: 12px; cursor: pointer; transition: all .15s;
+}
+.filter-chip.active { background: var(--navy); border-color: var(--navy); color: white; }
+
+/* ── CARDS ── */
+.cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
+.card {
+  background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-lg);
+  padding: 1.1rem 1.25rem; cursor: pointer; transition: all .2s;
+  box-shadow: var(--shadow-sm); position: relative;
+}
+.card:hover { border-color: var(--blue-light); box-shadow: var(--shadow-md); transform: translateY(-2px); }
+.card-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 8px; }
+.card-id { font-size: 11px; font-weight: 600; color: var(--text-muted); letter-spacing: .05em; }
+.card-title { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 5px; line-height: 1.4; }
+.card-system { font-size: 12px; color: var(--text-soft); margin-bottom: 10px; }
+.card-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); }
+.card-date { font-size: 11px; color: var(--text-muted); }
+
+/* ── STATUS BADGES ── */
+.badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 9px; border-radius: 20px; font-size: 11px; font-weight: 600;
+}
+.badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+.badge-new { background: var(--blue-pale); color: var(--blue); }
+.badge-new::before { background: var(--blue); }
+.badge-analysis { background: var(--amber-pale); color: var(--amber); }
+.badge-analysis::before { background: var(--amber); }
+.badge-approved { background: var(--teal-pale); color: var(--teal); }
+.badge-approved::before { background: var(--teal); }
+.badge-done { background: var(--green-pale); color: var(--green); }
+.badge-done::before { background: var(--green); }
+.badge-rejected { background: var(--red-pale); color: var(--red); }
+.badge-rejected::before { background: var(--red); }
+
+.priority-pill {
+  font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 4px; text-transform: uppercase; letter-spacing: .04em;
+}
+.p-critica { background: #FEE2E2; color: #B91C1C; }
+.p-alta { background: #FEF3C7; color: #92400E; }
+.p-media { background: #DBEAFE; color: #1E40AF; }
+.p-baixa { background: #D1FAE5; color: #065F46; }
+
+/* ── DETAIL VIEW ── */
+.detail-header {
+  background: var(--white); border-bottom: 1px solid var(--border);
+  padding: 1.25rem 2rem;
+}
+.detail-breadcrumb { font-size: 12px; color: var(--text-soft); margin-bottom: 6px; display: flex; align-items: center; gap: 6px; }
+.detail-breadcrumb a { color: var(--blue); }
+.detail-title { font-size: 20px; font-weight: 700; color: var(--text); }
+.detail-meta { display: flex; align-items: center; gap: 10px; margin-top: 8px; flex-wrap: wrap; }
+.detail-body { padding: 1.5rem 2rem; max-width: 900px; margin: 0 auto; }
+.detail-section { margin-bottom: 1.5rem; }
+.detail-section h3 { font-size: 12px; font-weight: 600; color: var(--text-soft); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 8px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+.detail-text { font-size: 14px; color: var(--text-mid); line-height: 1.7; white-space: pre-wrap; }
+.detail-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.detail-field { }
+.detail-field label { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: .05em; display: block; margin-bottom: 3px; }
+.detail-field p { font-size: 14px; color: var(--text-mid); }
+
+/* ── TIMELINE ── */
+.timeline { position: relative; padding-left: 24px; }
+.timeline::before { content: ''; position: absolute; left: 7px; top: 0; bottom: 0; width: 1px; background: var(--border); }
+.tl-item { position: relative; margin-bottom: 1.25rem; }
+.tl-dot { width: 14px; height: 14px; border-radius: 50%; background: var(--white); border: 2px solid var(--border-mid); position: absolute; left: -21px; top: 3px; }
+.tl-dot.active { background: var(--blue); border-color: var(--blue); }
+.tl-date { font-size: 11px; color: var(--text-muted); margin-bottom: 2px; }
+.tl-content { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 10px 12px; }
+.tl-author { font-size: 12px; font-weight: 600; color: var(--text); }
+.tl-text { font-size: 13px; color: var(--text-mid); margin-top: 3px; }
+.tl-type { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+/* ── FORM (NEW REQUEST) ── */
+.form-shell { max-width: 780px; margin: 0 auto; padding: 1.5rem 2rem; }
+.form-steps { display: flex; gap: 0; margin-bottom: 2rem; background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; }
+.form-step { flex: 1; padding: 12px 8px; text-align: center; font-size: 12px; color: var(--text-soft); border-right: 1px solid var(--border); transition: all .2s; cursor: default; }
+.form-step:last-child { border-right: none; }
+.form-step.active { background: var(--navy); color: white; font-weight: 600; }
+.form-step.done { background: var(--green-pale); color: var(--green); }
+.form-step .fs-num { font-size: 16px; font-weight: 700; display: block; line-height: 1; margin-bottom: 3px; }
+.form-panel { display: none; }
+.form-panel.active { display: block; }
+.form-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.5rem; margin-bottom: 1rem; box-shadow: var(--shadow-sm); }
+.form-section-title { font-size: 13px; font-weight: 600; color: var(--text-soft); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 1rem; display: flex; align-items: center; gap: 6px; }
+.field { margin-bottom: 1rem; }
+.field:last-child { margin-bottom: 0; }
+.field label { display: block; font-size: 13px; font-weight: 500; color: var(--text); margin-bottom: 5px; }
+.field label .req { color: var(--red); }
+.field label .hint { font-size: 11px; font-weight: 400; color: var(--text-muted); margin-left: 5px; }
+.field input, .field select, .field textarea {
+  width: 100%; padding: 9px 12px; border: 1px solid var(--border-mid); border-radius: var(--radius);
+  font-size: 13px; color: var(--text); background: var(--white); transition: border-color .15s;
+  font-family: var(--font);
+}
+.field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(37,99,235,0.1); }
+.field textarea { resize: vertical; min-height: 90px; line-height: 1.6; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+
+/* GUT */
+.gut-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 10px; }
+.gut-box { border: 1px solid var(--border); border-radius: var(--radius); padding: 10px; }
+.gut-title { font-size: 11px; font-weight: 600; color: var(--text-soft); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 8px; }
+.gut-stars { display: flex; gap: 4px; }
+.gut-star { width: 30px; height: 30px; border-radius: 6px; border: 1px solid var(--border-mid); background: var(--surface); cursor: pointer; font-size: 12px; font-weight: 700; color: var(--text-muted); display: flex; align-items: center; justify-content: center; transition: all .1s; }
+.gut-star.on { background: var(--amber-pale); border-color: var(--amber); color: var(--amber); }
+.gut-result { display: flex; align-items: center; gap: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 10px 14px; }
+.gut-score-val { font-size: 24px; font-weight: 700; color: var(--navy); }
+.gut-score-lbl { font-size: 11px; color: var(--text-muted); }
+
+/* REQ TABLE */
+.req-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.req-table th { background: var(--surface); font-size: 11px; font-weight: 600; color: var(--text-soft); text-transform: uppercase; letter-spacing: .05em; padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+.req-table td { padding: 6px 6px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+.req-table tr:last-child td { border-bottom: none; }
+.req-table input, .req-table select { padding: 5px 8px; font-size: 12px; border: 1px solid var(--border); border-radius: 6px; width: 100%; }
+.req-table input:focus, .req-table select:focus { outline: none; border-color: var(--blue); }
+.add-req-btn { display: flex; align-items: center; gap: 5px; color: var(--blue); background: none; border: 1px dashed var(--blue-light); border-radius: 6px; padding: 6px 12px; font-size: 12px; margin-top: 8px; transition: all .1s; }
+.add-req-btn:hover { background: var(--blue-pale); }
+.del-btn { background: none; border: none; color: var(--text-muted); cursor: pointer; padding: 4px; border-radius: 4px; }
+.del-btn:hover { color: var(--red); background: var(--red-pale); }
+
+/* FORM ACTIONS */
+.form-actions { display: flex; justify-content: space-between; align-items: center; margin-top: 1.5rem; }
+.btn-back { padding: 9px 18px; border-radius: var(--radius); border: 1px solid var(--border-mid); background: var(--white); color: var(--text-mid); font-size: 14px; font-weight: 500; display: flex; align-items: center; gap: 6px; transition: all .15s; }
+.btn-back:hover { background: var(--surface); }
+.btn-next { padding: 9px 22px; border-radius: var(--radius); border: none; background: var(--blue); color: white; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 6px; transition: all .15s; }
+.btn-next:hover { background: var(--blue-light); }
+.btn-submit { padding: 10px 24px; border-radius: var(--radius); border: none; background: var(--green); color: white; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 6px; transition: all .15s; }
+.btn-submit:hover { opacity: .9; }
+.btn-submit:disabled { opacity: .5; cursor: not-allowed; }
+
+/* ── SETTINGS ── */
+.settings-shell { max-width: 600px; margin: 0 auto; padding: 1.5rem 2rem; }
+.settings-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.5rem; margin-bottom: 1rem; }
+.settings-title { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+.settings-desc { font-size: 13px; color: var(--text-soft); margin-bottom: 1rem; line-height: 1.5; }
+.settings-status { display: flex; align-items: center; gap: 6px; font-size: 13px; padding: 8px 12px; border-radius: var(--radius); margin-top: 10px; }
+.status-ok { background: var(--green-pale); color: var(--green); }
+.status-err { background: var(--red-pale); color: var(--red); }
+.status-warn { background: var(--amber-pale); color: var(--amber); }
+.btn-test { padding: 8px 16px; border-radius: var(--radius); border: 1px solid var(--border-mid); background: var(--white); color: var(--text); font-size: 13px; display: flex; align-items: center; gap: 5px; transition: all .15s; }
+.btn-test:hover { background: var(--surface); }
+.btn-save { padding: 9px 20px; border-radius: var(--radius); border: none; background: var(--blue); color: white; font-size: 13px; font-weight: 600; transition: all .15s; }
+.btn-save:hover { background: var(--blue-light); }
+
+/* ── MODAL ── */
+.modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 200; display: none; align-items: center; justify-content: center; padding: 1rem; }
+.modal-overlay.open { display: flex; }
+.modal { background: var(--white); border-radius: var(--radius-lg); padding: 1.5rem; width: 100%; max-width: 480px; box-shadow: var(--shadow-lg); }
+.modal h3 { font-size: 17px; font-weight: 700; margin-bottom: 8px; }
+.modal p { font-size: 13px; color: var(--text-mid); margin-bottom: 1rem; line-height: 1.6; }
+.modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 1rem; }
+.modal code { font-size: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 8px 12px; display: block; margin-bottom: 8px; word-break: break-all; color: var(--navy); }
+
+/* ── EMPTY STATE ── */
+.empty-state { text-align: center; padding: 3rem 1rem; color: var(--text-soft); }
+.empty-icon { font-size: 40px; margin-bottom: 10px; }
+.empty-state h3 { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 5px; }
+.empty-state p { font-size: 13px; }
+
+/* ── TOAST ── */
+.toast { position: fixed; bottom: 1.5rem; right: 1.5rem; padding: 12px 18px; border-radius: var(--radius); background: var(--navy); color: white; font-size: 13px; font-weight: 500; box-shadow: var(--shadow-lg); z-index: 300; transform: translateY(80px); opacity: 0; transition: all .3s; display: flex; align-items: center; gap: 8px; max-width: 360px; }
+.toast.show { transform: translateY(0); opacity: 1; }
+.toast.success { background: var(--green); }
+.toast.error { background: var(--red); }
+
+/* ── LOADER ── */
+.spinner { width: 18px; height: 18px; border: 2px solid rgba(255,255,255,0.3); border-top-color: white; border-radius: 50%; animation: spin .7s linear infinite; flex-shrink: 0; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── PROGRESS STEPS ── */
+.progress-dots { display: flex; align-items: center; gap: 4px; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--border); }
+.dot.done { background: var(--blue); }
+.dot.current { background: var(--blue); box-shadow: 0 0 0 3px rgba(37,99,235,.2); }
+
+@media (max-width: 640px) {
+  .grid2, .gut-row, .detail-grid2 { grid-template-columns: 1fr; }
+  .topbar-nav { display: none; }
+  .stats-bar { gap: 1rem; }
+  .cards-grid { grid-template-columns: 1fr; }
+  .form-step .fs-lbl { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<nav class="topbar">
+  <div class="topbar-brand">
+    <div class="topbar-logo">EMS</div>
+    <div class="topbar-name">Portal de Especificações <span>Supervisão de Sistemas Produtivos</span></div>
+  </div>
+  <div class="topbar-nav">
+    <button class="nav-btn active" onclick="showView('home')">Início</button>
+    <button class="nav-btn" onclick="showView('new')">Nova solicitação</button>
+    <button class="nav-btn" onclick="showView('list')">Minhas solicitações</button>
+  </div>
+  <div class="topbar-right">
+    <button class="config-btn" onclick="showView('settings')">⚙ Configurações</button>
+  </div>
+</nav>
+
+<!-- ── VIEW: HOME ── -->
+<div class="view active" id="view-home">
+  <div class="home-hero">
+    <h1>Portal de Especificação de Melhorias</h1>
+    <p>Registre solicitações de melhoria de sistemas com rastreabilidade completa — do formulário ao Azure DevOps.</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="showView('new')">＋ Nova solicitação</button>
+      <button class="btn-secondary" onclick="showView('list')">Ver todas as solicitações</button>
+    </div>
+  </div>
+  <div class="stats-bar">
+    <div class="stat"><div class="stat-val" id="stat-total">—</div><div class="stat-lbl">Solicitações</div></div>
+    <div class="stat"><div class="stat-val" id="stat-open">—</div><div class="stat-lbl">Em andamento</div></div>
+    <div class="stat"><div class="stat-val" id="stat-done">—</div><div class="stat-lbl">Concluídas</div></div>
+    <div class="stat"><div class="stat-val" id="stat-high">—</div><div class="stat-lbl">Alta prioridade</div></div>
+  </div>
+  <div class="content-area">
+    <div class="section-hd"><h2>Solicitações recentes</h2></div>
+    <div class="cards-grid" id="home-cards">
+      <div class="empty-state"><div class="empty-icon">📋</div><h3>Nenhuma solicitação ainda</h3><p>Configure o Azure DevOps nas configurações e crie a primeira solicitação.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ── VIEW: LIST ── -->
+<div class="view" id="view-list">
+  <div class="content-area" style="padding-top:1.5rem">
+    <div class="section-hd">
+      <h2>Todas as solicitações</h2>
+      <button class="btn-primary" onclick="showView('new')" style="font-size:13px;padding:7px 14px">＋ Nova</button>
+    </div>
+    <div class="filter-row" style="margin-bottom:1rem" id="filter-row">
+      <button class="filter-chip active" data-filter="all" onclick="filterCards(this,'all')">Todas</button>
+      <button class="filter-chip" data-filter="New" onclick="filterCards(this,'New')">Novas</button>
+      <button class="filter-chip" data-filter="Active" onclick="filterCards(this,'Active')">Em análise</button>
+      <button class="filter-chip" data-filter="Resolved" onclick="filterCards(this,'Resolved')">Aprovadas</button>
+      <button class="filter-chip" data-filter="Closed" onclick="filterCards(this,'Closed')">Concluídas</button>
+    </div>
+    <div class="cards-grid" id="list-cards">
+      <div class="empty-state"><div class="empty-icon">🔍</div><h3>Carregando...</h3><p>Buscando solicitações no Azure DevOps.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ── VIEW: DETAIL ── -->
+<div class="view" id="view-detail">
+  <div class="detail-header">
+    <div class="detail-breadcrumb">
+      <a href="#" onclick="showView('list');return false">← Solicitações</a>
+      <span>›</span>
+      <span id="d-id-crumb"></span>
+    </div>
+    <div class="detail-title" id="d-title"></div>
+    <div class="detail-meta" id="d-meta"></div>
+  </div>
+  <div class="detail-body">
+    <div class="detail-grid2">
+      <div>
+        <div class="detail-section">
+          <h3>Sistema</h3>
+          <div class="detail-text" id="d-system"></div>
+        </div>
+        <div class="detail-section">
+          <h3>Área solicitante</h3>
+          <div class="detail-text" id="d-area"></div>
+        </div>
+        <div class="detail-section">
+          <h3>Objetivo</h3>
+          <div class="detail-text" id="d-objective"></div>
+        </div>
+        <div class="detail-section">
+          <h3>Descrição do problema / solicitação</h3>
+          <div class="detail-text" id="d-problem"></div>
+        </div>
+        <div class="detail-section">
+          <h3>Justificativa</h3>
+          <div class="detail-text" id="d-justification"></div>
+        </div>
+        <div class="detail-section">
+          <h3>Ideia de solução</h3>
+          <div class="detail-text" id="d-solution"></div>
+        </div>
+        <div class="detail-section">
+          <h3>Processo atual (AS-IS)</h3>
+          <div class="detail-text" id="d-asis"></div>
+        </div>
+        <div class="detail-section">
+          <h3>Processo desejado (TO-BE)</h3>
+          <div class="detail-text" id="d-tobe"></div>
+        </div>
+      </div>
+      <div>
+        <div class="detail-section">
+          <h3>Histórico e atualizações</h3>
+          <div class="timeline" id="d-timeline"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── VIEW: NEW FORM ── -->
+<div class="view" id="view-new">
+  <div class="form-shell">
+    <div class="form-steps">
+      <div class="form-step active" id="fs0"><span class="fs-num">1</span><span class="fs-lbl">Identificação</span></div>
+      <div class="form-step" id="fs1"><span class="fs-num">2</span><span class="fs-lbl">Contexto</span></div>
+      <div class="form-step" id="fs2"><span class="fs-num">3</span><span class="fs-lbl">Processos</span></div>
+      <div class="form-step" id="fs3"><span class="fs-num">4</span><span class="fs-lbl">Requisitos</span></div>
+      <div class="form-step" id="fs4"><span class="fs-num">5</span><span class="fs-lbl">Enviar</span></div>
+    </div>
+
+    <!-- STEP 0 -->
+    <div class="form-panel active" id="fp0">
+      <div class="form-card">
+        <div class="form-section-title">📋 Identificação</div>
+        <div class="grid2">
+          <div class="field"><label>Sistema <span class="req">*</span></label><input type="text" id="f-sistema" placeholder="Ex: Matrix Connect, LaborLIS..."></div>
+          <div class="field"><label>Área solicitante <span class="req">*</span></label><input type="text" id="f-area" placeholder="Ex: Hematologia — UP Recife"></div>
+        </div>
+        <div class="grid2">
+          <div class="field"><label>Solicitante <span class="req">*</span></label><input type="text" id="f-solicitante" placeholder="Nome completo"></div>
+          <div class="field"><label>Data da solicitação</label><input type="text" id="f-data" placeholder="DD/MM/AAAA" onfocus="if(!this.value)this.value=new Date().toLocaleDateString('pt-BR')"></div>
+        </div>
+        <div class="field"><label>Objetivo <span class="req">*</span> <span class="hint">— o que se espera alcançar com esta melhoria</span></label><textarea id="f-objetivo" rows="3" placeholder="Descreva o objetivo de forma clara e objetiva..."></textarea></div>
+      </div>
+      <div class="form-card">
+        <div class="form-section-title">📊 Priorização — Matriz GUT</div>
+        <div class="gut-row">
+          <div class="gut-box"><div class="gut-title">Gravidade</div><div class="gut-stars" id="gs-G"></div></div>
+          <div class="gut-box"><div class="gut-title">Urgência</div><div class="gut-stars" id="gs-U"></div></div>
+          <div class="gut-box"><div class="gut-title">Tendência</div><div class="gut-stars" id="gs-T"></div></div>
+        </div>
+        <div class="gut-result">
+          <div><div class="gut-score-lbl">Pontuação GUT</div><div class="gut-score-val" id="gut-val">—</div></div>
+          <div style="width:1px;height:36px;background:var(--border)"></div>
+          <div><div class="gut-score-lbl">Prioridade calculada</div><div id="gut-priority-badge" style="margin-top:4px"><span class="priority-pill p-baixa">Selecione valores</span></div></div>
+          <div style="margin-left:auto">
+            <div class="gut-score-lbl" style="margin-bottom:4px">Impacto</div>
+            <select id="f-impact" style="padding:5px 10px;border:1px solid var(--border-mid);border-radius:6px;font-size:13px;font-family:var(--font)">
+              <option value="">Selecione</option>
+              <option>Alto</option><option>Médio</option><option>Baixo</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 1 -->
+    <div class="form-panel" id="fp1">
+      <div style="background:var(--blue-pale);border:1px solid #BFDBFE;border-radius:var(--radius);padding:10px 14px;margin-bottom:1rem;font-size:12px;color:#1E40AF">
+        💡 <strong>Antes de escrever:</strong> Por que esse problema ainda não foi resolvido? O que acontece se não fizermos nada? Existe alguma solução parcial hoje?
+      </div>
+      <div class="form-card">
+        <div class="form-section-title">📝 Contexto da solicitação</div>
+        <div class="field"><label>Descrição do problema / solicitação <span class="req">*</span></label><textarea id="f-problema" rows="4" placeholder="O que ocorre hoje, quando acontece, com qual frequência e quem é impactado..."></textarea></div>
+        <div class="field"><label>Justificativa <span class="req">*</span></label><textarea id="f-justificativa" rows="3" placeholder="Por que essa melhoria é necessária? Impactos operacionais, regulatórios ou de qualidade..."></textarea></div>
+        <div class="field"><label>Ideia de solução</label><textarea id="f-solucao" rows="3" placeholder="Descreva a solução proposta — não precisa ser técnica, pode ser visão de negócio..."></textarea></div>
+        <div class="field"><label>Benefícios esperados</label><textarea id="f-beneficios" rows="3" placeholder="Quais ganhos essa melhoria vai trazer? Qualidade, tempo, custo, segurança..."></textarea></div>
+        <div class="field"><label>Ações já executadas <span class="hint">— o que já foi tentado antes</span></label><textarea id="f-acoes" rows="2" placeholder="Ex: análises internas, sensibilização da equipe, validações manuais..."></textarea></div>
+      </div>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="form-panel" id="fp2">
+      <div style="background:var(--teal-pale);border:1px solid #99F6E4;border-radius:var(--radius);padding:10px 14px;margin-bottom:1rem;font-size:12px;color:#0F766E">
+        🔄 <strong>Pense no fluxo completo:</strong> O que acontece antes e depois? Quais outros sistemas ou setores são tocados? Quem vai precisar ser treinado?
+      </div>
+      <div class="form-card">
+        <div class="form-section-title">🔄 Mapeamento de processos</div>
+        <div class="field"><label>Como o processo é feito atualmente <span style="color:var(--teal);font-size:11px">(AS-IS)</span> <span class="req">*</span></label><textarea id="f-asis" rows="4" placeholder="Descreva o passo a passo atual. Ex: o analista preenche manualmente os parâmetros, sem validação automática..."></textarea></div>
+        <div class="field"><label>Como o processo deve funcionar após a melhoria <span style="color:var(--blue);font-size:11px">(TO-BE)</span> <span class="req">*</span></label><textarea id="f-tobe" rows="4" placeholder="Descreva como o processo deve ser. Ex: o sistema valida automaticamente e bloqueia a liberação..."></textarea></div>
+        <div class="grid2">
+          <div class="field"><label>Setores / áreas afetados</label><input type="text" id="f-setores" placeholder="Ex: TI, Faturamento, Qualidade..."></div>
+          <div class="field"><label>Sistemas relacionados</label><input type="text" id="f-sistemas-rel" placeholder="Ex: LaborLIS, Protheus, Portal..."></div>
+        </div>
+        <div class="field"><label>Volume estimado <span class="hint">(transações/usuários por dia)</span></label><input type="text" id="f-volume" placeholder="Ex: ~50 exames/dia, 12 analistas..."></div>
+      </div>
+    </div>
+
+    <!-- STEP 3 -->
+    <div class="form-panel" id="fp3">
+      <div style="background:var(--amber-pale);border:1px solid #FDE68A;border-radius:var(--radius);padding:10px 14px;margin-bottom:1rem;font-size:12px;color:#92400E">
+        ✅ <strong>Cada requisito deve ser verificável.</strong> Descreva o <em>quê</em>, não o <em>como</em>. Se não der para testar, é uma intenção, não um requisito.
+      </div>
+      <div class="form-card">
+        <div class="form-section-title">📋 Requisitos funcionais</div>
+        <table class="req-table">
+          <thead><tr><th style="width:70px">ID</th><th style="width:130px">Categoria</th><th>Descrição</th><th style="width:90px">Prioridade</th><th style="width:36px"></th></tr></thead>
+          <tbody id="req-tbody"></tbody>
+        </table>
+        <button class="add-req-btn" onclick="addReq()">＋ Adicionar requisito</button>
+      </div>
+      <div class="form-card">
+        <div class="form-section-title">💡 Oportunidades identificadas</div>
+        <div class="field"><textarea id="f-oportunidades" rows="3" placeholder="O que mais pode ser melhorado além do que foi pedido? Automações, dados gerados, integrações..."></textarea></div>
+        <div class="form-section-title" style="margin-top:1rem">🚫 Fora de escopo</div>
+        <div class="field"><textarea id="f-escopo" rows="2" placeholder="Liste o que NÃO está incluído nesta especificação..."></textarea></div>
+      </div>
+    </div>
+
+    <!-- STEP 4 -->
+    <div class="form-panel" id="fp4">
+      <div class="form-card" id="review-card">
+        <div class="form-section-title">👁 Revisão final</div>
+        <div id="review-content"></div>
+      </div>
+      <div class="form-card" style="border-color:var(--green);background:var(--green-pale)">
+        <div style="font-size:14px;font-weight:600;color:var(--green);margin-bottom:6px">✓ Tudo pronto para enviar</div>
+        <div style="font-size:13px;color:#166534;line-height:1.6">Ao confirmar, um <strong>Work Item</strong> será criado automaticamente no Azure DevOps e você receberá o número de rastreamento da solicitação.</div>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button class="btn-back" id="f-back" onclick="formPrev()" style="visibility:hidden">← Voltar</button>
+      <div class="progress-dots" id="f-dots"></div>
+      <button class="btn-next" id="f-next" onclick="formNext()">Próximo →</button>
+      <button class="btn-submit" id="f-submit" style="display:none" onclick="submitForm()">
+        <span id="submit-txt">Enviar para Azure DevOps</span>
+        <span id="submit-spin" style="display:none"><span class="spinner"></span></span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ── VIEW: SETTINGS ── -->
+<div class="view" id="view-settings">
+  <div class="settings-shell">
+    <h2 style="font-size:18px;font-weight:700;margin:1.5rem 0 1rem">Configurações da integração</h2>
+
+    <div class="settings-card">
+      <div class="settings-title">🔑 Como criar seu Personal Access Token (PAT)</div>
+      <div class="settings-desc">
+        O PAT é a senha que permite ao portal criar work items no Azure DevOps. Siga estes passos:
+        <ol style="margin-top:8px;padding-left:1.2rem;display:flex;flex-direction:column;gap:5px">
+          <li>Acesse <strong>dev.azure.com</strong> e faça login</li>
+          <li>Clique na foto do perfil (canto superior direito) → <strong>Personal access tokens</strong></li>
+          <li>Clique em <strong>New Token</strong></li>
+          <li>Dê um nome: <em>EMS Portal</em></li>
+          <li>Em <strong>Scopes</strong>, selecione <strong>Work Items → Read &amp; write</strong></li>
+          <li>Clique em <strong>Create</strong> e copie o token gerado</li>
+        </ol>
+        <div style="margin-top:10px;padding:8px 12px;background:var(--amber-pale);border-radius:6px;font-size:12px;color:#92400E">⚠ Copie o token agora — ele não será exibido novamente.</div>
+      </div>
+    </div>
+
+    <div class="settings-card">
+      <div class="settings-title">⚙ Conexão com Azure DevOps</div>
+      <div class="settings-desc">Preencha com os dados da sua organização.</div>
+      <div class="field"><label>URL da organização</label><input type="text" id="s-org" placeholder="https://dev.azure.com/sua-organizacao"></div>
+      <div class="field"><label>Nome do projeto</label><input type="text" id="s-project" placeholder="Nome do projeto no Azure DevOps"></div>
+      <div class="field"><label>Tipo de work item <span class="hint">— criado quando o formulário for enviado</span></label>
+        <select id="s-witype">
+          <option value="User Story">User Story</option>
+          <option value="Task">Task</option>
+          <option value="Bug">Bug</option>
+          <option value="Feature">Feature</option>
+          <option value="Epic">Epic</option>
+        </select>
+      </div>
+      <div class="field"><label>Personal Access Token (PAT)</label><input type="password" id="s-pat" placeholder="Cole o token aqui — ele fica salvo localmente no seu navegador"></div>
+      <div class="field"><label>Área / Path <span class="hint">opcional — para organizar no board</span></label><input type="text" id="s-area-path" placeholder="Ex: MeuProjeto\\Sistemas"></div>
+      <div style="display:flex;gap:8px;margin-top:1rem;flex-wrap:wrap">
+        <button class="btn-test" onclick="testConnection()">🔌 Testar conexão</button>
+        <button class="btn-save" onclick="saveSettings()">Salvar configurações</button>
+      </div>
+      <div id="conn-status" style="display:none"></div>
+    </div>
+
+    <div class="settings-card">
+      <div class="settings-title">ℹ Informações do portal</div>
+      <div style="font-size:13px;color:var(--text-mid);display:flex;flex-direction:column;gap:6px">
+        <div>Versão: <strong>1.0.0</strong></div>
+        <div>O PAT e as configurações ficam salvos <strong>apenas no seu navegador</strong> (localStorage). Nenhum dado é enviado a terceiros.</div>
+        <div>Para hospedar no GitHub Pages: suba este arquivo como <code style="background:var(--surface);padding:2px 6px;border-radius:4px;font-size:12px">index.html</code> em qualquer repositório público e ative o Pages nas configurações do repositório.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL SUCCESS -->
+<div class="modal-overlay" id="modal-success">
+  <div class="modal">
+    <div style="font-size:36px;margin-bottom:8px">🎉</div>
+    <h3>Solicitação enviada!</h3>
+    <p>Seu work item foi criado no Azure DevOps. Guarde o número abaixo para acompanhar o andamento.</p>
+    <code id="modal-wi-id"></code>
+    <p style="font-size:12px;color:var(--text-muted)">A equipe de sistemas vai analisar e atualizar o status em breve. Você pode acompanhar aqui no portal.</p>
+    <div class="modal-actions">
+      <button class="btn-back" onclick="closeModal();showView('list')">Ver todas as solicitações</button>
+      <button class="btn-next" onclick="closeModal();showView('new');resetForm()">Nova solicitação</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ── STATE ──
+let curView = 'home';
+let formStep = 0;
+const TOTAL_STEPS = 5;
+let reqCount = 0;
+let gut = {G:0, U:0, T:0};
+let workItems = [];
+let cfgLoaded = false;
+
+// ── NAVIGATION ──
+function showView(v) {
+  document.querySelectorAll('.view').forEach(el => el.classList.remove('active'));
+  document.getElementById('view-'+v).classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  const map = {home:'Início','new':'Nova solicitação',list:'Minhas solicitações'};
+  document.querySelectorAll('.nav-btn').forEach(b => { if(b.textContent.trim()===map[v]) b.classList.add('active'); });
+  curView = v;
+  if(v==='list'||v==='home') loadWorkItems();
+  if(v==='settings') loadSettingsUI();
+  if(v==='new') initForm();
+}
+
+// ── SETTINGS ──
+function getCfg() {
+  return {
+    org: localStorage.getItem('ems_org')||'',
+    project: localStorage.getItem('ems_project')||'',
+    pat: localStorage.getItem('ems_pat')||'',
+    witype: localStorage.getItem('ems_witype')||'User Story',
+    areaPath: localStorage.getItem('ems_area_path')||''
+  };
+}
+function saveSettings() {
+  const org = document.getElementById('s-org').value.trim().replace(/\/$/, '');
+  const project = document.getElementById('s-project').value.trim();
+  const pat = document.getElementById('s-pat').value.trim();
+  const witype = document.getElementById('s-witype').value;
+  const areaPath = document.getElementById('s-area-path').value.trim();
+  if(!org||!project||!pat) { toast('Preencha todos os campos obrigatórios.','error'); return; }
+  localStorage.setItem('ems_org', org);
+  localStorage.setItem('ems_project', project);
+  localStorage.setItem('ems_pat', pat);
+  localStorage.setItem('ems_witype', witype);
+  localStorage.setItem('ems_area_path', areaPath);
+  toast('Configurações salvas com sucesso!', 'success');
+}
+function loadSettingsUI() {
+  const cfg = getCfg();
+  document.getElementById('s-org').value = cfg.org;
+  document.getElementById('s-project').value = cfg.project;
+  document.getElementById('s-pat').value = cfg.pat;
+  document.getElementById('s-witype').value = cfg.witype;
+  document.getElementById('s-area-path').value = cfg.areaPath;
+}
+async function testConnection() {
+  const cfg = getCfg();
+  const st = document.getElementById('conn-status');
+  if(!cfg.org||!cfg.project||!cfg.pat) { st.style.display='flex'; st.className='settings-status status-warn'; st.textContent='⚠ Preencha e salve as configurações antes de testar.'; return; }
+  st.style.display='flex'; st.className='settings-status'; st.textContent='🔄 Testando conexão...';
+  try {
+    const b64 = btoa(':'+cfg.pat);
+    const url = `${cfg.org}/${encodeURIComponent(cfg.project)}/_apis/wit/workitemtypes?api-version=7.1`;
+    const r = await fetch(url, { headers: { 'Authorization': 'Basic '+b64 } });
+    if(r.ok) {
+      const d = await r.json();
+      st.className='settings-status status-ok';
+      st.textContent = '✓ Conexão OK — '+d.count+' tipos de work item encontrados em "'+cfg.project+'"';
+    } else {
+      st.className='settings-status status-err';
+      st.textContent = '✗ Erro '+r.status+': verifique a URL, o nome do projeto e o PAT.';
+    }
+  } catch(e) {
+    st.className='settings-status status-err';
+    st.textContent = '✗ Erro de rede. Verifique a URL da organização e tente novamente.';
+  }
+}
+
+// ── AZURE DEVOPS API ──
+function azHeaders() {
+  const cfg = getCfg();
+  return { 'Authorization': 'Basic '+btoa(':'+cfg.pat), 'Content-Type': 'application/json-patch+json' };
+}
+
+async function createWorkItem(data) {
+  const cfg = getCfg();
+  const reqs = (data.requirements||[]).map((r,i)=>`RF-${String(i+1).padStart(3,'0')} [${r.cat}] ${r.desc} (${r.prio})`).join('\n');
+  const desc = `
+<b>Sistema:</b> ${data.sistema}<br>
+<b>Área solicitante:</b> ${data.area}<br>
+<b>Solicitante:</b> ${data.solicitante}<br>
+<b>Data:</b> ${data.data}<br>
+<b>Impacto:</b> ${data.impact}<br>
+<b>Prioridade GUT:</b> ${data.gutScore} — ${data.gutLabel}<br>
+<hr>
+<b>Objetivo:</b><br>${nl(data.objetivo)}<br>
+<b>Problema / Solicitação:</b><br>${nl(data.problema)}<br>
+<b>Justificativa:</b><br>${nl(data.justificativa)}<br>
+<b>Ideia de solução:</b><br>${nl(data.solucao)}<br>
+<b>Benefícios:</b><br>${nl(data.beneficios)}<br>
+<b>Ações já executadas:</b><br>${nl(data.acoes)}<br>
+<hr>
+<b>AS-IS (processo atual):</b><br>${nl(data.asis)}<br>
+<b>TO-BE (processo desejado):</b><br>${nl(data.tobe)}<br>
+<b>Setores afetados:</b> ${data.setores}<br>
+<b>Sistemas relacionados:</b> ${data.sistemasRel}<br>
+<b>Volume estimado:</b> ${data.volume}<br>
+<hr>
+<b>Requisitos funcionais:</b><br><pre>${reqs}</pre>
+<b>Oportunidades identificadas:</b><br>${nl(data.oportunidades)}<br>
+<b>Fora de escopo:</b><br>${nl(data.escopo)}
+`.trim();
+
+  const patchDoc = [
+    { op:'add', path:'/fields/System.Title', value: `[EMS] ${data.sistema} — ${data.objetivo.substring(0,80)}` },
+    { op:'add', path:'/fields/System.Description', value: desc },
+    { op:'add', path:'/fields/Microsoft.VSTS.Common.Priority', value: data.gutScore>=48?1:data.gutScore>=27?2:data.gutScore>=8?3:4 },
+    { op:'add', path:'/fields/System.Tags', value: `EMS;${data.sistema};${data.gutLabel}` },
+  ];
+  if(cfg.areaPath) patchDoc.push({ op:'add', path:'/fields/System.AreaPath', value: cfg.areaPath });
+
+  const url = `${cfg.org}/${encodeURIComponent(cfg.project)}/_apis/wit/workitems/$${encodeURIComponent(cfg.witype)}?api-version=7.1`;
+  const r = await fetch(url, { method:'POST', headers: azHeaders(), body: JSON.stringify(patchDoc) });
+  if(!r.ok) { const e = await r.text(); throw new Error(e); }
+  return await r.json();
+}
+
+function nl(t){ return (t||'').replace(/\n/g,'<br>') || '<i>Não informado</i>'; }
+
+async function loadWorkItems() {
+  const cfg = getCfg();
+  if(!cfg.pat||!cfg.org||!cfg.project) {
+    renderCards([]);
+    updateStats([]);
+    return;
+  }
+  const wiql = { query: `SELECT [System.Id],[System.Title],[System.State],[System.Tags],[System.CreatedDate],[Microsoft.VSTS.Common.Priority] FROM WorkItems WHERE [System.Tags] CONTAINS 'EMS' AND [System.TeamProject] = '${cfg.project}' ORDER BY [System.CreatedDate] DESC` };
+  try {
+    const r1 = await fetch(`${cfg.org}/${encodeURIComponent(cfg.project)}/_apis/wit/wiql?api-version=7.1`, { method:'POST', headers: {...azHeaders(),'Content-Type':'application/json'}, body: JSON.stringify(wiql) });
+    if(!r1.ok) { renderCards([]); updateStats([]); return; }
+    const d1 = await r1.json();
+    if(!d1.workItems||d1.workItems.length===0) { workItems=[]; renderCards([]); updateStats([]); return; }
+    const ids = d1.workItems.slice(0,50).map(w=>w.id).join(',');
+    const r2 = await fetch(`${cfg.org}/_apis/wit/workitems?ids=${ids}&fields=System.Id,System.Title,System.State,System.Tags,System.CreatedDate,System.Description,Microsoft.VSTS.Common.Priority&api-version=7.1`, { headers: azHeaders() });
+    if(!r2.ok) { renderCards([]); updateStats([]); return; }
+    const d2 = await r2.json();
+    workItems = d2.value;
+    renderCards(workItems);
+    updateStats(workItems);
+  } catch(e) { renderCards([]); updateStats([]); }
+}
+
+// ── RENDER CARDS ──
+function stateClass(state) {
+  const m = { 'New':'badge-new','Active':'badge-analysis','Resolved':'badge-approved','Closed':'badge-done','Removed':'badge-rejected' };
+  return m[state]||'badge-new';
+}
+function stateLabel(state) {
+  const m = { 'New':'Nova','Active':'Em análise','Resolved':'Aprovada','Closed':'Concluída','Removed':'Recusada' };
+  return m[state]||state;
+}
+function prioClass(p) { return p===1?'p-critica':p===2?'p-alta':p===3?'p-media':'p-baixa'; }
+function prioLabel(p) { return p===1?'Crítica':p===2?'Alta':p===3?'Média':'Baixa'; }
+
+function renderCards(items, filter='all') {
+  const filtered = filter==='all' ? items : items.filter(i=>i.fields['System.State']===filter);
+  const targets = ['home-cards', 'list-cards'];
+  targets.forEach(id => {
+    const el = document.getElementById(id);
+    if(!el) return;
+    if(filtered.length===0) {
+      el.innerHTML = `<div class="empty-state"><div class="empty-icon">📋</div><h3>Nenhuma solicitação encontrada</h3><p>${getCfg().pat?'Nenhum work item com a tag EMS foi encontrado.':'Configure o Azure DevOps nas configurações para começar.'}</p></div>`;
+      return;
+    }
+    el.innerHTML = filtered.slice(0, id==='home-cards'?6:100).map(item => {
+      const f = item.fields;
+      const title = f['System.Title']||'';
+      const state = f['System.State']||'New';
+      const prio = f['Microsoft.VSTS.Common.Priority']||4;
+      const date = new Date(f['System.CreatedDate']).toLocaleDateString('pt-BR');
+      const tags = (f['System.Tags']||'').split(';').filter(t=>t&&t!=='EMS'&&!['Crítica','Alta','Média','Baixa'].includes(t.trim()));
+      const sistema = tags[0]||'';
+      return `<div class="card" onclick="openDetail(${item.id})">
+        <div class="card-top"><span class="card-id">#${item.id}</span><span class="badge ${stateClass(state)}">${stateLabel(state)}</span></div>
+        <div class="card-title">${title.replace('[EMS] ','')}</div>
+        <div class="card-system">${sistema}</div>
+        <div class="card-footer">
+          <span class="card-date">${date}</span>
+          <span class="priority-pill ${prioClass(prio)}">${prioLabel(prio)}</span>
+        </div>
+      </div>`;
+    }).join('');
+  });
+}
+
+function filterCards(btn, filter) {
+  document.querySelectorAll('.filter-chip').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderCards(workItems, filter);
+}
+
+function updateStats(items) {
+  document.getElementById('stat-total').textContent = items.length;
+  document.getElementById('stat-open').textContent = items.filter(i=>['New','Active'].includes(i.fields['System.State'])).length;
+  document.getElementById('stat-done').textContent = items.filter(i=>i.fields['System.State']==='Closed').length;
+  document.getElementById('stat-high').textContent = items.filter(i=>i.fields['Microsoft.VSTS.Common.Priority']<=2).length;
+}
+
+// ── DETAIL ──
+async function openDetail(id) {
+  showView('detail');
+  const cfg = getCfg();
+  try {
+    const [rItem, rUpdates] = await Promise.all([
+      fetch(`${cfg.org}/_apis/wit/workitems/${id}?$expand=all&api-version=7.1`, { headers: azHeaders() }),
+      fetch(`${cfg.org}/_apis/wit/workitems/${id}/updates?api-version=7.1`, { headers: azHeaders() })
+    ]);
+    const item = await rItem.json();
+    const updates = await rUpdates.json();
+    const f = item.fields;
+    const state = f['System.State']||'New';
+    const prio = f['Microsoft.VSTS.Common.Priority']||4;
+    const title = (f['System.Title']||'').replace('[EMS] ','');
+    document.getElementById('d-id-crumb').textContent = '#'+id;
+    document.getElementById('d-title').textContent = title;
+    document.getElementById('d-meta').innerHTML = `<span class="badge ${stateClass(state)}">${stateLabel(state)}</span><span class="priority-pill ${prioClass(prio)}">${prioLabel(prio)}</span><span style="font-size:12px;color:var(--text-muted)">Criado em ${new Date(f['System.CreatedDate']).toLocaleDateString('pt-BR')}</span>`;
+    const desc = f['System.Description']||'';
+    function extract(label, text) {
+      const re = new RegExp('<b>'+label+':</b>(?:<br>)?(.*?)(?=<b>|<hr>|$)','is');
+      const m = text.match(re);
+      return m ? m[1].replace(/<br>/g,'\n').replace(/<[^>]+>/g,'').trim() : '—';
+    }
+    document.getElementById('d-system').textContent = extract('Sistema', desc);
+    document.getElementById('d-area').textContent = extract('Área solicitante', desc);
+    document.getElementById('d-objective').textContent = extract('Objetivo', desc);
+    document.getElementById('d-problem').textContent = extract('Problema / Solicitação', desc);
+    document.getElementById('d-justification').textContent = extract('Justificativa', desc);
+    document.getElementById('d-solution').textContent = extract('Ideia de solução', desc);
+    document.getElementById('d-asis').textContent = extract('AS-IS \\(processo atual\\)', desc);
+    document.getElementById('d-tobe').textContent = extract('TO-BE \\(processo desejado\\)', desc);
+
+    const tl = document.getElementById('d-timeline');
+    tl.innerHTML = '';
+    const relevant = (updates.value||[]).filter(u => u.fields && (u.fields['System.State']||u.fields['System.Description']||u.fields['System.Title']||u.revision));
+    if(relevant.length===0) { tl.innerHTML = '<div style="font-size:13px;color:var(--text-muted)">Nenhuma atualização ainda.</div>'; return; }
+    relevant.slice(-10).reverse().forEach(u => {
+      const date = new Date(u.revisedDate||u.fields?.['System.ChangedDate']?.newValue||Date.now()).toLocaleString('pt-BR');
+      const author = u.revisedBy?.displayName||'Sistema';
+      let what = '';
+      if(u.fields?.['System.State']) what = `Status: <strong>${u.fields['System.State'].oldValue||'—'}</strong> → <strong>${u.fields['System.State'].newValue}</strong>`;
+      else if(u.fields?.['System.Title']) what = 'Título atualizado';
+      else what = 'Work item atualizado';
+      const isActive = u.fields?.['System.State']?.newValue==='Active';
+      tl.innerHTML += `<div class="tl-item"><div class="tl-dot${isActive?' active':''}"></div><div class="tl-date">${date}</div><div class="tl-content"><div class="tl-author">${author}</div><div class="tl-text">${what}</div></div></div>`;
+    });
+  } catch(e) {
+    document.getElementById('d-title').textContent = 'Erro ao carregar.';
+  }
+}
+
+// ── FORM ──
+function initForm() {
+  formStep = 0;
+  renderFormStep();
+}
+
+function renderFormStep() {
+  for(let i=0;i<TOTAL_STEPS;i++) {
+    document.getElementById('fp'+i).classList.toggle('active', i===formStep);
+    const s = document.getElementById('fs'+i);
+    s.className = 'form-step' + (i===formStep?' active':i<formStep?' done':'');
+  }
+  document.getElementById('f-back').style.visibility = formStep===0?'hidden':'visible';
+  document.getElementById('f-next').style.display = formStep===TOTAL_STEPS-1?'none':'flex';
+  document.getElementById('f-submit').style.display = formStep===TOTAL_STEPS-1?'flex':'none';
+  const dots = document.getElementById('f-dots');
+  dots.innerHTML = Array.from({length:TOTAL_STEPS},(_,i)=>`<div class="dot ${i<formStep?'done':i===formStep?'current':''}"></div>`).join('');
+  if(formStep===TOTAL_STEPS-1) buildReview();
+}
+
+function formNext() {
+  if(formStep===0) {
+    if(!v('f-sistema')||!v('f-area')||!v('f-solicitante')||!v('f-objetivo')) { toast('Preencha todos os campos obrigatórios.','error'); return; }
+  }
+  if(formStep===1) {
+    if(!v('f-problema')||!v('f-justificativa')) { toast('Descreva o problema e a justificativa.','error'); return; }
+  }
+  if(formStep===2) {
+    if(!v('f-asis')||!v('f-tobe')) { toast('Descreva o processo atual (AS-IS) e o desejado (TO-BE).','error'); return; }
+  }
+  if(formStep<TOTAL_STEPS-1) { formStep++; renderFormStep(); window.scrollTo(0,0); }
+}
+
+function formPrev() { if(formStep>0) { formStep--; renderFormStep(); window.scrollTo(0,0); } }
+function v(id){ return (document.getElementById(id)?.value||'').trim(); }
+
+function buildReview() {
+  const reqs = getReqs();
+  const score = gut.G*gut.U*gut.T;
+  document.getElementById('review-content').innerHTML = `
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px">
+      <div><span style="color:var(--text-muted)">Sistema:</span> <strong>${v('f-sistema')||'—'}</strong></div>
+      <div><span style="color:var(--text-muted)">Área:</span> <strong>${v('f-area')||'—'}</strong></div>
+      <div><span style="color:var(--text-muted)">Solicitante:</span> ${v('f-solicitante')||'—'}</div>
+      <div><span style="color:var(--text-muted)">GUT:</span> <strong>${score||'—'}</strong> — ${gutLabel(score)}</div>
+      <div><span style="color:var(--text-muted)">Requisitos:</span> <strong>${reqs.length}</strong></div>
+      <div><span style="color:var(--text-muted)">Impacto:</span> ${v('f-impact')||'—'}</div>
+    </div>
+    <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border)">
+      <div style="font-size:11px;color:var(--text-muted);margin-bottom:4px">Objetivo</div>
+      <div style="font-size:13px;color:var(--text-mid)">${v('f-objetivo')||'—'}</div>
+    </div>`;
+}
+
+function gutLabel(s){ return s>=48?'Crítica':s>=27?'Alta':s>=8?'Média':s?'Baixa':'—'; }
+
+function getReqs() {
+  const rows = document.querySelectorAll('#req-tbody tr');
+  return Array.from(rows).map(r=>{
+    const inputs = r.querySelectorAll('input,select');
+    return { cat: inputs[0]?.value||'', desc: inputs[1]?.value||'', prio: inputs[2]?.value||'Alta' };
+  }).filter(r=>r.desc);
+}
+
+async function submitForm() {
+  const cfg = getCfg();
+  if(!cfg.pat||!cfg.org||!cfg.project) { toast('Configure o Azure DevOps nas configurações antes de enviar.','error'); return; }
+  const btn = document.getElementById('f-submit');
+  document.getElementById('submit-txt').style.display='none';
+  document.getElementById('submit-spin').style.display='inline-flex';
+  btn.disabled=true;
+  try {
+    const score = gut.G*gut.U*gut.T;
+    const data = {
+      sistema: v('f-sistema'), area: v('f-area'), solicitante: v('f-solicitante'), data: v('f-data'),
+      objetivo: v('f-objetivo'), problema: v('f-problema'), justificativa: v('f-justificativa'),
+      solucao: v('f-solucao'), beneficios: v('f-beneficios'), acoes: v('f-acoes'),
+      asis: v('f-asis'), tobe: v('f-tobe'), setores: v('f-setores'), sistemasRel: v('f-sistemas-rel'),
+      volume: v('f-volume'), oportunidades: v('f-oportunidades'), escopo: v('f-escopo'),
+      impact: v('f-impact'), gutScore: score, gutLabel: gutLabel(score), requirements: getReqs()
+    };
+    const wi = await createWorkItem(data);
+    document.getElementById('modal-wi-id').textContent = `Work Item #${wi.id} — ${wi.fields['System.Title']}`;
+    document.getElementById('modal-success').classList.add('open');
+    resetForm();
+  } catch(e) {
+    toast('Erro ao criar work item: '+e.message.substring(0,120), 'error');
+  } finally {
+    document.getElementById('submit-txt').style.display='inline';
+    document.getElementById('submit-spin').style.display='none';
+    btn.disabled=false;
+  }
+}
+
+function resetForm() {
+  ['f-sistema','f-area','f-solicitante','f-data','f-objetivo','f-problema','f-justificativa','f-solucao','f-beneficios','f-acoes','f-asis','f-tobe','f-setores','f-sistemas-rel','f-volume','f-oportunidades','f-escopo'].forEach(id=>{ const el=document.getElementById(id); if(el) el.value=''; });
+  gut={G:0,U:0,T:0}; ['G','U','T'].forEach(buildGut);
+  document.getElementById('req-tbody').innerHTML=''; reqCount=0;
+  formStep=0; renderFormStep();
+}
+
+function closeModal() { document.getElementById('modal-success').classList.remove('open'); }
+
+// GUT
+function buildGut(dim) {
+  const el = document.getElementById('gs-'+dim);
+  if(!el) return;
+  el.innerHTML = '';
+  for(let i=1;i<=4;i++){
+    const b=document.createElement('div');
+    b.className='gut-star'+(gut[dim]>=i?' on':'');
+    b.textContent=i;
+    const val=i;
+    b.onclick=()=>{ gut[dim]=val; buildGut(dim); updateGut(); };
+    el.appendChild(b);
+  }
+}
+['G','U','T'].forEach(buildGut);
+
+function updateGut(){
+  const s=gut.G*gut.U*gut.T;
+  document.getElementById('gut-val').textContent=s||'—';
+  let lbl=gutLabel(s), cls='p-baixa';
+  if(s>=48) cls='p-critica';
+  else if(s>=27) cls='p-alta';
+  else if(s>=8) cls='p-media';
+  document.getElementById('gut-priority-badge').innerHTML=`<span class="priority-pill ${cls}">${s?lbl:'Selecione valores'}</span>`;
+}
+
+// REQ
+function addReq(){
+  reqCount++;
+  const id='RF-'+String(reqCount).padStart(3,'0');
+  const tr=document.createElement('tr');
+  tr.innerHTML=`<td style="font-size:12px;font-weight:600;color:var(--text-soft)">${id}</td>
+    <td><input type="text" placeholder="Categoria" style="min-width:90px"></td>
+    <td><input type="text" placeholder="Descreva o requisito..." style="min-width:180px"></td>
+    <td><select><option>Alta</option><option>Média</option><option>Baixa</option></select></td>
+    <td><button class="del-btn" onclick="this.closest('tr').remove()">✕</button></td>`;
+  document.getElementById('req-tbody').appendChild(tr);
+}
+
+// TOAST
+function toast(msg, type='') {
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.className='toast'+(type?' '+type:'');
+  void t.offsetWidth; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3500);
+}
+
+// INIT
+document.getElementById('f-data').value = new Date().toLocaleDateString('pt-BR');
+loadWorkItems();
+</script>
+</body>
+</html>
